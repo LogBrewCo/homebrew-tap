@@ -14,7 +14,7 @@
 # official Homebrew checkers; adding them needs a macOS or Linux Homebrew runner.
 
 gates = []
-utilities = ["[[", "git", "gh", "printf", "set"]
+utilities = ["[[", "exit", "git", "gh", "printf", "set", "sleep"]
 
 [[tool]]
 id = "public-guard"
