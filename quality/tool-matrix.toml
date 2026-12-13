@@ -28,9 +28,9 @@ config = "scripts/public-guard.toml"
 conflicts = "none known"
 exceptions = "false positives are fixed in their own pull request"
 runtime = "scan n=4, max 5 s; formula promotion n=6, max 6 s; self-test n=4, max 29 s; p99 unsupported"
-findings = "unknown: findings are fixed before merge; 2026-11-21: gitleaks 8.30.1 is the latest release, no advisories"
+findings = "unknown: findings are fixed before merge; 2026-12-13: gitleaks 8.30.1 is still the latest release, both pinned archive hashes match its release assets, and no advisory names it"
 replaces = "none"
-checked = 2026-11-21
+checked = 2026-12-13
 
 [[tool]]
 id = "actions-checkout"
@@ -44,9 +44,9 @@ config = "persist-credentials: false where the job needs no push"
 conflicts = "none known"
 exceptions = "none"
 runtime = "at most 3 s per run"
-findings = "not a check; supply-chain pin; 2026-11-21: v7.0.1 is the latest release, no advisories"
+findings = "not a check; supply-chain pin; 2026-12-13: v7.0.1 is still the latest release, the pinned commit matches its tag, and no advisory names it"
 replaces = "none"
-checked = 2026-11-21
+checked = 2026-12-13
 
 [[tool]]
 id = "tool-matrix"
@@ -59,10 +59,10 @@ runs_in = "Tool matrix workflow on every pull request and push to main"
 config = "this file"
 conflicts = "reads commands with a small shell reader; a command built at run time is invisible to it"
 exceptions = "none"
-runtime = "new; record from CI runs at the next check"
-findings = "seeded: an unlisted command, a changed pin, a changed action commit, a stale or future date, and a missing field each fail"
+runtime = "Tool matrix workflow, check step: push n=19, max 6 s; pull request n=21, max 5 s; p99 unsupported"
+findings = "seeded: an unlisted command, a changed pin, a changed action commit, a stale or future date, and a missing field each fail; 2026-12-13: the seeded tests pass, and this file passes with 0 warnings"
 replaces = "none"
-checked = 2026-11-21
+checked = 2026-12-13
 
 [[tool]]
 id = "openssf-scorecard"
@@ -76,22 +76,22 @@ config = "publish_results: true; results go to the OpenSSF API and to code scann
 conflicts = "none known"
 exceptions = "none"
 runtime = "scorecard job, the last 15 successful runs: max 43 s; p99 unsupported"
-findings = "2026-11-25: score 7.1 of 10 (Scorecard v5.6.0 on main, 2026-11-23). SAST 2: 5 of the last 18 commits ran a SAST tool. Fuzzing 0: no fuzz targets. Code-Review 0 and Contributors 0 (one maintainer merges without review); Branch-Protection 3; CII-Best-Practices 0 (no badge); Packaging and Signed-Releases not scored (no packaging workflow, no releases)"
+findings = "2026-12-13: score 7.5 of 10 (Scorecard v5.7.0 on main, 2026-12-13). SAST 6: 15 of the last 24 commits ran a SAST tool. Fuzzing 0: no fuzz targets. CII-Best-Practices 5 (passing badge). Code-Review 0 and Contributors 0 (one maintainer merges without review); Branch-Protection 3; Packaging and Signed-Releases not scored (no packaging workflow, no releases). scorecard-action v2.6.0 is the latest release; codeql-action v4.39.6 (2026-12-09) is inside the 7-day cooldown, so v4.39.5 stays"
 replaces = "none"
-checked = 2026-11-25
+checked = 2026-12-13
 
 [[tool]]
 id = "zizmor"
 risk = "GitHub Actions workflows, actions, and Dependabot settings that an attacker can turn against the repository: template injection, broad token permissions, persisted credentials, dangerous triggers, cache poisoning, and unpinned or known-vulnerable actions"
 tool = "zizmor through zizmorcore/zizmor-action"
-version = "1.32.0"
+version = "1.33.1"
 unpinned = "the zizmor workflow pins zizmorcore/zizmor-action to a commit with a version comment; that commit's lock file pins zizmor by version and wheel hashes, so a Dependabot update of the action updates zizmor"
 uses = ["zizmorcore/zizmor-action"]
 runs_in = "zizmor workflow: every pull request and push to main"
 config = ".github/zizmor.yml; regular persona with online audits; every finding fails the run"
 conflicts = "none known"
 exceptions = "dangerous-triggers in public-guard.yml and public-text-guard.yml: the guard needs the term list on fork pull requests and never runs their content; .github/zizmor.yml gives each reason"
-runtime = "not yet recorded; the workflow is new"
-findings = "2026-11-21 before: 5 (3 dangerous-triggers, 1 dependabot-cooldown, 1 artipacked); after: 0, with the 3 dangerous-triggers ignored; a seeded workflow with template injection and an unpinned action fails the run"
+runtime = "audit step: push n=10, max 6 s; pull request n=14, max 8 s; p99 unsupported"
+findings = "2026-11-21 before: 5 (3 dangerous-triggers, 1 dependabot-cooldown, 1 artipacked); after: 0, with the 3 dangerous-triggers ignored; a seeded workflow with template injection and an unpinned action fails the run. 2026-12-13: zizmor-action v0.9.2 installs zizmor 1.33.1, whose wheel hashes match PyPI; 0 findings with online audits, 3 ignored, and the new dangerous-checkout audit finds nothing"
 replaces = "none"
-checked = 2026-11-21
+checked = 2026-12-13
