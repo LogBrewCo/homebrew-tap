@@ -10,8 +10,8 @@
 # where @VERSION@ stands for the entry's version. `uses` lists actions by name; the
 # workflows hold each pin (a full commit and a version comment).
 #
-# Open gap: Formula/logbrew.rb is not linted. `brew style` and `brew audit` are the
-# official Homebrew checkers; adding them needs a macOS or Linux Homebrew runner.
+# Open gap: `brew audit` (Homebrew metadata and bottle checks) needs a Homebrew
+# runner; `ruby -c Formula/logbrew.rb` checks formula syntax on every pull request.
 
 gates = []
 utilities = ["[[", "exit", "git", "gh", "printf", "set", "sleep"]
@@ -92,6 +92,86 @@ config = ".github/zizmor.yml; regular persona with online audits; every finding 
 conflicts = "none known"
 exceptions = "dangerous-triggers in public-guard.yml and public-text-guard.yml: the guard needs the term list on fork pull requests and never runs their content; .github/zizmor.yml gives each reason"
 runtime = "audit step: push n=10, max 6 s; pull request n=14, max 8 s; p99 unsupported"
-findings = "2026-11-21 before: 5 (3 dangerous-triggers, 1 dependabot-cooldown, 1 artipacked); after: 0, with the 3 dangerous-triggers ignored; a seeded workflow with template injection and an unpinned action fails the run. 2026-12-13: zizmor-action v0.9.2 installs zizmor 1.33.1, whose wheel hashes match PyPI; 0 findings with online audits, 3 ignored, and the new dangerous-checkout audit finds nothing"
+findings = "2026-11-21 before: 5 (3 dangerous-triggers, 1 dependabot-cooldown, 1 artipacked); after: 0, with the 3 dangerous-triggers ignored; a seeded workflow with template injection and an unpinned action fails the run. 2026-12-13: zizmor-action v0.9.2 installs zizmor 1.33.1, whose wheel hashes match PyPI; 0 findings across all 6 workflows and dependabot.yml (3 ignored)"
+replaces = "none"
+checked = 2026-12-13
+
+[[tool]]
+id = "tombi"
+risk = "invalid TOML syntax, duplicate keys, or malformed entries in repository TOML files"
+tool = "tombi (native Rust)"
+version = "1.12.0"
+pins = ["scripts/check-native-linters.sh::readonly tombi_version=\"@VERSION@\"", "scripts/check-native-linters.sh::54dc0e8041b5e0cf4e8ad51687789a88c251cc478f299899bf0d2a2a7dc9b474", "scripts/check-native-linters.sh::cddbe3a4cf0ca32e1ad92041d5db28f27feb4403c784aca53e25bae5245179b3", "scripts/check-native-linters.sh::84b81a11b2ad176496d8e244aab65cc92643ca873d500d8e6a83052250e0c15a", "scripts/check-native-linters.sh::52c17958abb5a445fd9d06544d4c0c617e927c753cd010b7feb55609003d6a17"]
+commands = ["scripts/check-native-linters.sh"]
+runs_in = "Native linters workflow on every pull request and push to main"
+config = "tombi lint --offline --error-on-warnings with an isolated XDG_CACHE_HOME across every *.toml file"
+conflicts = "none known"
+exceptions = "none"
+runtime = "local 2026-12-13: under 100 ms; CI p99 unsupported"
+findings = "2026-12-13: 0 findings across quality/tool-matrix.toml and scripts/public-guard.toml with tombi 1.12.0"
+replaces = "none"
+checked = 2026-12-13
+
+[[tool]]
+id = "actionlint"
+risk = "GitHub Actions workflow syntax, expression, context, input, runner label, and shell step defects"
+tool = "actionlint (native Go)"
+version = "1.7.12"
+pins = ["scripts/check-native-linters.sh::readonly actionlint_version=\"@VERSION@\"", "scripts/check-native-linters.sh::8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8", "scripts/check-native-linters.sh::325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6", "scripts/check-native-linters.sh::aba9ced2dee8d27fecca3dc7feb1a7f9a52caefa1eb46f3271ea66b6e0e6953f", "scripts/check-native-linters.sh::5b44c3bc2255115c9b69e30efc0fecdf498fdb63c5d58e17084fd5f16324c644"]
+commands = ["scripts/check-native-linters.sh"]
+runs_in = "Native linters workflow on every pull request and push to main"
+config = "defaults with pinned ShellCheck 0.12.0 on PATH; lints every workflow in .github/workflows/"
+conflicts = "none known"
+exceptions = "actionlint passes its built-in workflow-expression ShellCheck excludes on run: steps; scripts/*.sh get the full ShellCheck run"
+runtime = "local 2026-12-13: under 200 ms; CI p99 unsupported"
+findings = "2026-12-13: 0 findings across all 6 workflows with actionlint 1.7.12 and ShellCheck 0.12.0"
+replaces = "none"
+checked = 2026-12-13
+
+[[tool]]
+id = "shellcheck"
+risk = "shell quoting, word-splitting, exit-status, pipe, and syntax defects in repository scripts and workflow steps"
+tool = "ShellCheck"
+version = "0.12.0"
+pins = ["scripts/check-native-linters.sh::readonly shellcheck_version=\"@VERSION@\"", "scripts/check-native-linters.sh::11b3672390576d2dc9d7172d52d51a90f917100b07e0f840a1a96bcc6bc9294e", "scripts/check-native-linters.sh::67c620344c90f87fe229844d537bc45499c9e6bb93efeb136d0ccf05b6f51aed", "scripts/check-native-linters.sh::c014f7e5f766d68c9ce6f2cd322f8c2b7e531dc7ad7f008b30ec76b6d606a307", "scripts/check-native-linters.sh::5d7d970bb3b1f4bbc085bb832931732628969873df9e13678cd0204ab540fc65"]
+commands = ["scripts/check-native-linters.sh"]
+runs_in = "Native linters workflow on every pull request and push to main"
+config = "shellcheck --external-sources --severity=info across scripts/*.sh"
+conflicts = "none known"
+exceptions = "none"
+runtime = "local 2026-12-13: under 200 ms; CI p99 unsupported"
+findings = "2026-12-13: 0 findings across all 6 scripts with ShellCheck 0.12.0"
+replaces = "none"
+checked = 2026-12-13
+
+[[tool]]
+id = "ruby-syntax"
+risk = "Ruby syntax errors in Formula/logbrew.rb"
+tool = "ruby -c"
+version = "runner image"
+unpinned = "uses the ubuntu-24.04 runner Ruby interpreter for syntax-only checking"
+commands = ["scripts/check-native-linters.sh"]
+runs_in = "Native linters workflow on every pull request and push to main"
+config = "ruby -c Formula/logbrew.rb (syntax only; zero stylistic rules)"
+conflicts = "none known"
+exceptions = "none"
+runtime = "local 2026-12-13: under 50 ms; CI p99 unsupported"
+findings = "2026-12-13: Formula/logbrew.rb syntax OK"
+replaces = "none"
+checked = 2026-12-13
+
+[[tool]]
+id = "suppressions-check"
+risk = "inline comments or directives silently disabling a lint or type check"
+tool = "scripts/check-suppressions.sh"
+version = "repository"
+unpinned = "repository script, versioned by commit"
+commands = ["scripts/check-suppressions.sh"]
+runs_in = "Native linters workflow on every pull request and push to main"
+config = "scans every tracked source file; zero allowlist"
+conflicts = "none known"
+exceptions = "none"
+runtime = "local 2026-12-13: under 50 ms; CI p99 unsupported"
+findings = "2026-12-13: 0 inline suppressions in tracked source files"
 replaces = "none"
 checked = 2026-12-13
