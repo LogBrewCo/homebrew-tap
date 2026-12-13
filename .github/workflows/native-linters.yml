@@ -1,0 +1,35 @@
+name: Native linters
+
+# Runs strictly non-stylistic native linters and syntax checks: tombi for TOML,
+# ShellCheck for shell scripts, actionlint for GitHub Actions workflows, ruby -c
+# for the Homebrew formula, and the inline suppression guard.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+concurrency:
+  group: native-linters-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Native linters and syntax checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run native linters and syntax checks
+        run: bash scripts/check-native-linters.sh
+
+      - name: Check for inline lint or type suppressions
+        run: bash scripts/check-suppressions.sh
