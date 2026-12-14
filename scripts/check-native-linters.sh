@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Runs pinned non-stylistic native linters and syntax checks: tombi for TOML,
-# ShellCheck for shell scripts, actionlint for GitHub Actions workflows, and
-# ruby -c for Formula/logbrew.rb.
+# Runs pinned non-stylistic native linters and syntax checks: ruff for Python,
+# tombi for TOML, ShellCheck for shell scripts, actionlint for GitHub Actions
+# workflows, and ruby -c for Formula/logbrew.rb.
 # Every downloaded archive is verified against its pinned SHA-256 digest before extraction.
 set -euo pipefail
 
+readonly ruff_version="0.17.7"
 readonly tombi_version="1.12.0"
 readonly actionlint_version="1.7.12"
 readonly shellcheck_version="0.12.0"
@@ -37,6 +38,23 @@ download_and_verify() {
     exit 2
   fi
   printf '%s\n' "$archive"
+}
+
+install_ruff() {
+  local target digest archive
+  case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64) target="x86_64-unknown-linux-gnu" digest="1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf" ;;
+    Linux-aarch64 | Linux-arm64) target="aarch64-unknown-linux-gnu" digest="e89128ab7eee13d3d641b40098146ad7d4171f70bbb11a358838dc019a9dede3" ;;
+    Darwin-arm64) target="aarch64-apple-darwin" digest="85eeaf4bebec0a151e030f923096612a2a4eb6b55c676a8842f407ad2fac5ccf" ;;
+    Darwin-x86_64) target="x86_64-apple-darwin" digest="bc02f80afc48d0ff3d07c1eab066901f5119283eda815a315ac0c6cfbfb604a3" ;;
+    *) printf 'native-linters: unsupported platform for ruff\n' >&2; exit 2 ;;
+  esac
+  archive="$(download_and_verify ruff \
+    "https://github.com/astral-sh/ruff/releases/download/${ruff_version}/ruff-${target}.tar.gz" \
+    "ruff-${ruff_version}-${target}.tar.gz" \
+    "$digest")"
+  tar -xzf "$archive" -C "$work" --strip-components=1 "ruff-${target}/ruff"
+  printf '%s\n' "$work/ruff"
 }
 
 install_tombi() {
@@ -90,11 +108,14 @@ install_shellcheck() {
   printf '%s\n' "$work/shellcheck"
 }
 
+ruff_bin="$(install_ruff)"
 tombi_bin="$(install_tombi)"
 actionlint_bin="$(install_actionlint)"
 shellcheck_bin="$(install_shellcheck)"
 
 cd "$root"
+"$ruff_bin" check tests
+
 toml_files=()
 while IFS= read -r path; do
   toml_files+=("$path")

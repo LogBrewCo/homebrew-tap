@@ -107,10 +107,42 @@ runs_in = "Native linters workflow on every pull request and push to main"
 config = "tombi lint --offline --error-on-warnings with an isolated XDG_CACHE_HOME across every *.toml file"
 conflicts = "none known"
 exceptions = "none"
-runtime = "local 2026-12-13: under 100 ms; CI p99 unsupported"
-findings = "2026-12-13: 0 findings across quality/tool-matrix.toml and scripts/public-guard.toml with tombi 1.12.0"
+runtime = "local 2026-12-14: under 100 ms; CI p99 unsupported"
+findings = "2026-12-14: 0 findings across quality/tool-matrix.toml, ruff.toml, and scripts/public-guard.toml with tombi 1.12.0"
 replaces = "none"
-checked = 2026-12-13
+checked = 2026-12-14
+
+[[tool]]
+id = "ruff"
+risk = "Python bugs, security defects, missing type annotations, performance anti-patterns, and runtime errors in fuzz harnesses"
+tool = "ruff (native Rust)"
+version = "0.17.7"
+pins = ["scripts/check-native-linters.sh::readonly ruff_version=\"@VERSION@\"", "scripts/check-native-linters.sh::1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf", "scripts/check-native-linters.sh::e89128ab7eee13d3d641b40098146ad7d4171f70bbb11a358838dc019a9dede3", "scripts/check-native-linters.sh::85eeaf4bebec0a151e030f923096612a2a4eb6b55c676a8842f407ad2fac5ccf", "scripts/check-native-linters.sh::bc02f80afc48d0ff3d07c1eab066901f5119283eda815a315ac0c6cfbfb604a3"]
+commands = ["scripts/check-native-linters.sh"]
+runs_in = "Native linters workflow on every pull request and push to main"
+config = "ruff.toml: non-stylistic F, E7, E9, B, S, BLE, A, ANN, ASYNC, C4, DTZ, G, LOG, PERF, PGH, PLE, PLW, SLF, SLOT, T10, and error-handling TRY rules; zero stylistic rules"
+conflicts = "none known"
+exceptions = "S603 ignored globally because subprocess calls use shell=False and resolved executable paths (S602 and S607 stay on); S101 ignored in tests/fuzz_*.py"
+runtime = "local 2026-12-14: under 100 ms; CI p99 unsupported"
+findings = "2026-12-14: 0 findings across tests/ with ruff 0.17.7"
+replaces = "none"
+checked = 2026-12-14
+
+[[tool]]
+id = "atheris"
+risk = "parser crashes, secret leaks, or command execution when public-guard, tool-matrix, or formula syntax checks process untrusted text, TOML, YAML, or Ruby"
+tool = "Atheris coverage-guided Python fuzzer"
+version = "3.1.0"
+pins = ["tests/fuzz-requirements.txt::atheris==@VERSION@", "tests/fuzz-requirements.txt::ec5e11f21a4c197fe91f7aea2b2de88e623c73a21fc07b105ac6329a1588457b", "tests/fuzz-requirements.txt::f8a9f51ce8369026e8eb7b7174835e8c4c85a1a6db5d9add36c15100779d2a39", "tests/fuzz-requirements.txt::315a0b5c819852b1ffe1ca72efc389c7724881f2c33e4aacb8c6bcec49bd5011"]
+commands = ["scripts/fuzz.sh"]
+runs_in = "Fuzz workflow on every pull request and push to main"
+config = "tests/fuzz_parsers.py installed with pip --require-hashes --no-deps from tests/fuzz-requirements.txt; 60 s budget per run"
+conflicts = "none known"
+exceptions = "none"
+runtime = "CI budget 60 s per run; p99 unsupported"
+findings = "2026-12-14: atheris 3.1.0 is the latest release, wheel hashes match PyPI, and local smoke checks pass with 0 crashes or leaks"
+replaces = "none"
+checked = 2026-12-14
 
 [[tool]]
 id = "actionlint"
@@ -123,10 +155,10 @@ runs_in = "Native linters workflow on every pull request and push to main"
 config = "defaults with pinned ShellCheck 0.12.0 on PATH; lints every workflow in .github/workflows/"
 conflicts = "none known"
 exceptions = "actionlint passes its built-in workflow-expression ShellCheck excludes on run: steps; scripts/*.sh get the full ShellCheck run"
-runtime = "local 2026-12-13: under 200 ms; CI p99 unsupported"
-findings = "2026-12-13: 0 findings across all 6 workflows with actionlint 1.7.12 and ShellCheck 0.12.0"
+runtime = "local 2026-12-14: under 200 ms; CI p99 unsupported"
+findings = "2026-12-14: 0 findings across all 7 workflows with actionlint 1.7.12 and ShellCheck 0.12.0"
 replaces = "none"
-checked = 2026-12-13
+checked = 2026-12-14
 
 [[tool]]
 id = "shellcheck"
@@ -139,10 +171,10 @@ runs_in = "Native linters workflow on every pull request and push to main"
 config = "shellcheck --external-sources --severity=info across scripts/*.sh"
 conflicts = "none known"
 exceptions = "none"
-runtime = "local 2026-12-13: under 200 ms; CI p99 unsupported"
-findings = "2026-12-13: 0 findings across all 6 scripts with ShellCheck 0.12.0"
+runtime = "local 2026-12-14: under 200 ms; CI p99 unsupported"
+findings = "2026-12-14: 0 findings across all 7 scripts with ShellCheck 0.12.0"
 replaces = "none"
-checked = 2026-12-13
+checked = 2026-12-14
 
 [[tool]]
 id = "ruby-syntax"
