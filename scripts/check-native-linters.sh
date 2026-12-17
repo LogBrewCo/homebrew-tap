@@ -126,7 +126,7 @@ XDG_CACHE_HOME="$work/tombi-cache" "$tombi_bin" lint --offline --error-on-warnin
 shell_files=()
 while IFS= read -r path; do
   shell_files+=("$path")
-done < <(find "$root/scripts" -maxdepth 1 -name '*.sh' | sort)
+done < <(find "$root" -name '*.sh' -not -path "$root/.git/*" | sort)
 "$shellcheck_bin" --external-sources --severity=info "${shell_files[@]}"
 
 PATH="$work:$PATH" "$actionlint_bin"
