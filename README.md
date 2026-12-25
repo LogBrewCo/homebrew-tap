@@ -9,12 +9,14 @@ Official Homebrew tap for the `logbrew` command-line interface on macOS
 
 [LogBrew](https://logbrew.co) collects errors, logs, traces, metrics,
 OpenTelemetry (OTLP) data, and product analytics for developers and AI coding
-agents. The `logbrew` CLI reads telemetry from your terminal and runs a local
-stdio MCP server with `logbrew mcp serve`. Every account starts with a generous
-free tier, no card needed: 100,000 errors, 50 GB of logs and actions, 50 GB of
-app metrics, 50 million trace spans per month, 30-day retention, and unlimited
-team members and projects. See [LogBrew pricing](https://logbrew.co/en/pricing)
-for current plan limits.
+agents. The `logbrew` CLI reads telemetry from your terminal, configures the
+hosted MCP server (`https://logbrew.co/mcp`) with `logbrew mcp install`, and
+runs a local stdio MCP server with `logbrew mcp serve` for Claude Code, Codex,
+Cursor, Windsurf, Gemini CLI, OpenCode, and any other MCP-compatible coding
+agent. Every account starts with a generous free tier, no card needed: 100,000
+errors, 50 GB of logs and actions, 50 GB of app metrics, 50 million trace spans
+per month, 30-day retention, and unlimited team members and projects. See
+[LogBrew pricing](https://logbrew.co/en/pricing) for current plan limits.
 
 ## Install
 
@@ -29,6 +31,25 @@ brew install LogBrewCo/tap/logbrew
 
 The formula installs a native release binary and does not require a local Rust
 toolchain.
+
+## Quickstart
+
+Sign in, instrument a project, check setup health, and connect your AI coding
+agent to the hosted MCP server (`https://logbrew.co/mcp`):
+
+```bash
+logbrew login
+logbrew setup
+logbrew doctor
+logbrew mcp install --dry-run
+```
+
+Run `logbrew mcp install --yes` to add `https://logbrew.co/mcp` to detected
+Claude Code, Cursor, VS Code, Codex, and OpenCode configs, or run
+`logbrew mcp serve` to expose a local stdio MCP server for any MCP-compatible
+coding agent using your CLI session. See the
+[CLI guide](https://docs.logbrew.co/guides/cli) and
+[MCP guide](https://docs.logbrew.co/guides/mcp) for full workflows.
 
 ## Upgrade
 
@@ -66,10 +87,12 @@ workflow.
 | LogBrew website | [logbrew.co](https://logbrew.co) |
 | Pricing and free tier | [logbrew.co/en/pricing](https://logbrew.co/en/pricing) |
 | Documentation home | [docs.logbrew.co/introduction](https://docs.logbrew.co/introduction) |
-| Hosted MCP server | [logbrew.co/en/mcp-server](https://logbrew.co/en/mcp-server) |
-| AI agent docs index | [docs.logbrew.co/llms.txt](https://docs.logbrew.co/llms.txt) |
+| Hosted MCP server endpoint | `https://logbrew.co/mcp` |
+| Hosted MCP server guide | [docs.logbrew.co/guides/mcp](https://docs.logbrew.co/guides/mcp) |
 | CLI installation and usage guide | [docs.logbrew.co/guides/cli](https://docs.logbrew.co/guides/cli) |
 | CLI command reference | [docs.logbrew.co/reference/cli](https://docs.logbrew.co/reference/cli) |
+| AI agent docs index | [docs.logbrew.co/llms.txt](https://docs.logbrew.co/llms.txt) |
+| Agent skill document | [docs.logbrew.co/skill.md](https://docs.logbrew.co/skill.md) |
 | LogBrew CLI source and releases | [LogBrewCo/cli](https://github.com/LogBrewCo/cli) |
 | Windows Scoop bucket | [LogBrewCo/scoop-bucket](https://github.com/LogBrewCo/scoop-bucket) |
 | Official SDKs | [LogBrewCo/sdk](https://github.com/LogBrewCo/sdk) |
