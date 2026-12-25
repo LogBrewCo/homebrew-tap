@@ -1,5 +1,5 @@
 class Logbrew < Formula
-  desc "Developer-first observability command-line interface"
+  desc "CLI and MCP server for LogBrew errors, logs, traces, metrics, and analytics"
   homepage "https://logbrew.co"
   if OS.mac?
     if Hardware::CPU.arm?
