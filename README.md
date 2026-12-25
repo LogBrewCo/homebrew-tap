@@ -7,12 +7,14 @@
 Official Homebrew tap for the `logbrew` command-line interface on macOS
 (Apple Silicon and Intel) and Linux (ARM64 and x86_64).
 
-[LogBrew](https://logbrew.co) collects errors, logs, traces, metrics, and
-product analytics for developers and AI agents. Every account starts with a
-generous free tier, no card needed: 100,000 errors, 50 GB of logs and actions,
-50 GB of app metrics, 50 million trace spans per month, 30-day retention, and
-unlimited team members and projects. See
-[LogBrew pricing](https://logbrew.co/en/pricing) for current plan limits.
+[LogBrew](https://logbrew.co) collects errors, logs, traces, metrics,
+OpenTelemetry (OTLP) data, and product analytics for developers and AI coding
+agents. The `logbrew` CLI reads telemetry from your terminal and runs a local
+stdio MCP server with `logbrew mcp serve`. Every account starts with a generous
+free tier, no card needed: 100,000 errors, 50 GB of logs and actions, 50 GB of
+app metrics, 50 million trace spans per month, 30-day retention, and unlimited
+team members and projects. See [LogBrew pricing](https://logbrew.co/en/pricing)
+for current plan limits.
 
 ## Install
 
@@ -63,10 +65,14 @@ workflow.
 | --- | --- |
 | LogBrew website | [logbrew.co](https://logbrew.co) |
 | Pricing and free tier | [logbrew.co/en/pricing](https://logbrew.co/en/pricing) |
+| Documentation home | [docs.logbrew.co/introduction](https://docs.logbrew.co/introduction) |
+| Hosted MCP server | [logbrew.co/en/mcp-server](https://logbrew.co/en/mcp-server) |
+| AI agent docs index | [docs.logbrew.co/llms.txt](https://docs.logbrew.co/llms.txt) |
 | CLI installation and usage guide | [docs.logbrew.co/guides/cli](https://docs.logbrew.co/guides/cli) |
 | CLI command reference | [docs.logbrew.co/reference/cli](https://docs.logbrew.co/reference/cli) |
 | LogBrew CLI source and releases | [LogBrewCo/cli](https://github.com/LogBrewCo/cli) |
+| Windows Scoop bucket | [LogBrewCo/scoop-bucket](https://github.com/LogBrewCo/scoop-bucket) |
 | Official SDKs | [LogBrewCo/sdk](https://github.com/LogBrewCo/sdk) |
-| Hosted MCP server | [LogBrewCo/mcp](https://github.com/LogBrewCo/mcp) |
+| Hosted MCP server source | [LogBrewCo/mcp](https://github.com/LogBrewCo/mcp) |
 | Product documentation source | [LogBrewCo/docs](https://github.com/LogBrewCo/docs) |
 | Agent skills and plugins | [LogBrewCo/observability](https://github.com/LogBrewCo/observability) |
