@@ -3,22 +3,22 @@ class Logbrew < Formula
   homepage "https://logbrew.co"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.103/logbrew-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "4a0f36ce450e41e8f9f370c169521905c14fee6e458cc04ec9f73a7df3be9e53"
+      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.104/logbrew-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "276ac5ef3c6e20a643c1f2bcb043417c46378bcd1023360656c67c429f43830d"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.103/logbrew-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "04a21be002748c5fd568d64dfc19aa3c23058d712ed0987bff326e94f752cd59"
+      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.104/logbrew-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "ee2051efeedade3ef32d670ba00c9aec913416819aff6696916a9af6ad584df5"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.103/logbrew-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "f3485efb94506b5421b6d1b95277e65cb8a26b71a27c5606b556c8c2deb4312e"
+      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.104/logbrew-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "3323ae4d5d337c0cef5325531133849a86e7a2edc44870a28a24a18fa23bfed8"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.103/logbrew-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "4115373d3cd27592a224b726cbbf220cd1b6e08fb8816469c63e75c2ff38f5df"
+      url "https://github.com/LogBrewCo/cli/releases/download/v0.1.104/logbrew-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "03eb975342f45726c41e317d7d88800367653caa55bc33d6fa471363317ba971"
     end
   end
   license "MIT"
