@@ -45,10 +45,25 @@ logbrew mcp install --dry-run
 ```
 
 Run `logbrew mcp install --yes` to add `https://logbrew.co/mcp` to detected
-Claude Code, Cursor, VS Code, Codex, and OpenCode configs, or run
-`logbrew mcp serve` to expose a local stdio MCP server for any MCP-compatible
-coding agent using your CLI session. See the
-[CLI guide](https://docs.logbrew.co/guides/cli) and
+project or user configs for 11 supported AI coding clients:
+
+| Client | `--client` value (aliases) | Config file |
+| --- | --- | --- |
+| Claude Code | `claude` (`claude-code`) | `.mcp.json` |
+| Cursor / Grok Build | `cursor` (`grok`, `grok-build`) | `.cursor/mcp.json` |
+| VS Code / GitHub Copilot | `vscode` (`vs-code`, `github-copilot`) | `.vscode/mcp.json` |
+| Codex | `codex` | `.codex/config.toml` |
+| OpenCode | `opencode` | `opencode.json` |
+| Gemini CLI | `gemini-cli` (`gemini`) | `.gemini/settings.json` |
+| Antigravity | `antigravity` | `~/.gemini/config/mcp_config.json` |
+| Windsurf | `windsurf` | `~/.codeium/windsurf/mcp_config.json` |
+| Cline | `cline` | `~/.cline/data/settings/cline_mcp_settings.json` |
+| Kiro | `kiro` | `~/.kiro/settings/mcp.json` |
+| Zed | `zed` | `~/.config/zed/settings.json` |
+
+For any other MCP-compatible coding agent, connect to `https://logbrew.co/mcp`
+or run `logbrew mcp serve` to start a local stdio MCP server with your CLI
+session. See the [CLI guide](https://docs.logbrew.co/guides/cli) and
 [MCP guide](https://docs.logbrew.co/guides/mcp) for full workflows.
 
 ## Upgrade
